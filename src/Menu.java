@@ -11,7 +11,6 @@ public class Menu
     private static Predicate<String> validRoute = s -> s.matches("[A-Za-z0-9]+") && (s.length() <= 3);
     private static Predicate<String> validStop = s -> s.matches("[A-Za-z0-9 '.-]+") && (s.length() >= 3) && (s.length() <= 30);
     private static Predicate<String> validTopUp = s -> s.matches("\\d+(\\.[\\d]{1,2})?") && Double.parseDouble(s) >= 5 && Double.parseDouble(s) <= 100;
-    private static Predicate<String> validPaymentType = s -> s.equalsIgnoreCase("CARD") || s.equalsIgnoreCase("CASH");
 
     private static final DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
@@ -39,7 +38,7 @@ public class Menu
         System.out.printf("  %d. %s\n", number, text);
     }
 
-    // Prints the card holder, card number, card type, balance and cash, e.g. above the main menu options.
+    // Prints the card holder, card number, card type, balance e.g. above the main menu options.
     private void printCardInfo(Person user)
     {
         LeapCard leap = user.getLeapCard();
@@ -47,7 +46,6 @@ public class Menu
         System.out.printf("  %-10s %s %s\n", "Holder:", user.getName(), user.getSurname());
         System.out.printf("  %-10s #%s (%s)\n", "Card:", leap.getCardNumber(), leap.getType());
         System.out.printf("  %-10s EUR %.2f\n", "Balance:", leap.getBalance());
-        System.out.printf("  %-10s EUR %.2f\n", "Cash:", user.getCash());
         System.out.println("-".repeat(WIDTH));
     }
 
@@ -78,7 +76,6 @@ public class Menu
         System.out.printf("  %-10s ~ %s\n", "Time:", formatMinutes(minutes));
         System.out.printf("  %-10s EUR %.2f\n", "Fare:", leap.getTripFare());
         System.out.printf("  %-10s EUR %.2f\n", "Balance:", leap.getBalance());
-        System.out.printf("  %-10s EUR %.2f\n", "Cash:", user.getCash());
         System.out.println(line);
     }
 
@@ -86,17 +83,15 @@ public class Menu
     {
         String name, surname;
         int age;
-        double cash;
 
         // Request data
         name = askUntilValid("Enter your name: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Name must be 2-20 characters: letters, spaces, hyphens or apostrophes only");  
         surname = askUntilValid("Enter your surname: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Surname must be 2-20 characters: letters, spaces, hyphens or apostrophes only");
         age = Integer.parseInt(askUntilValid("Enter your age: ", validAge, "[Error] Age must be a number between 5 and 99"));
-        cash = Utility.roundToTwoPlaces(Utility.random.nextDouble(1.0, 5.0));
 
         printHeader("WELCOME TO DUBLIN, " + name.toUpperCase() + "!");
         System.out.println("  Your Leap card has been successfully activated.");
-        return new Person(name, surname, age, cash);
+        return new Person(name, surname, age);
     }
 
     // Asks for the route and both stops. Returns false if the player typed the cancel word
@@ -363,20 +358,6 @@ public class Menu
         }
     }
 
-    public Person.Payment askPaymentType()
-    {
-        String answer = askUntilValid("Enter payment type(Card or Cash): ", validPaymentType, "[Error] Your answer must be \"card\" or \"cash\".");
-        
-        if(answer.equalsIgnoreCase("CARD"))
-        {
-            return Person.Payment.CARD;
-        }
-        else
-        {
-            return Person.Payment.CASH;
-        }
-    }
-
     public void tripMenu(Person user)
     {
         boolean inUse = true;
@@ -402,100 +383,14 @@ public class Menu
             }
             else
             {
-                Bus bus = new Bus();
-                bus.waitForBus();
-
-                Person.Payment payment = askPaymentType();
-                double fare = leap.calculateFare(Utility.routes.get(leap.getRoute()));
-
-                while(payment != Person.Payment.NONE && !canAfford(user, payment, fare))
-                {
-                    if(payment == Person.Payment.CARD)
-                    {
-                        System.err.printf("\n[Error] Insufficient balance: the trip costs EUR %.2f but you have EUR %.2f.\n", fare, leap.getBalance());
-                    }
-                    else if(payment == Person.Payment.CASH)
-                    {
-                        System.err.printf("\n[Error] Insufficient cash: the trip costs EUR %.2f but you have EUR %.2f.\n", fare, user.getCash());
-                    }
-                    payment = paymentTypeSwitchMenu(user, payment);
-                }
-
-                if(payment != Person.Payment.NONE)
-                {
-                    int timeSpent = user.travel(bus, payment);
-                    printTripSummary(user, timeSpent);
-                }
-                else
-                {
-                    System.out.println("\nYou step off the bus without travelling.");
-                }
+                int timeSpent = user.travel();
+                printTripSummary(user, timeSpent);
             }
 
             if(!askYesNo("One more trip?"))
             {
                 inUse = false;
             }
-        }
-    }
-
-    public Person.Payment paymentTypeSwitchMenu(Person user, Person.Payment paymentType)
-    {
-        printOption(1, "Top up card");
-        if(paymentType == Person.Payment.CARD)
-        {
-            printOption(2, "Pay in cash");
-        }
-        else if(paymentType == Person.Payment.CASH)
-        {
-            printOption(2, "Pay by card");
-        }
-        printOption(3, "Step off the bus");
-
-        int choice = Integer.parseInt(askUntilValid("Enter your choice: ", s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) >= 1) && (Integer.parseInt(s) <= 3), "[Error] Choice must be \"1\", \"2\" or \"3\"!"));
-        switch(choice)
-        {
-            case 1 ->
-            {
-                topUp(user.getLeapCard());
-                return Person.Payment.CARD;
-            }
-            case 2 ->
-            {
-                if(paymentType == Person.Payment.CARD)
-                {
-                    return Person.Payment.CASH;
-                }
-                else
-                {
-                    return Person.Payment.CARD;
-                }
-            }
-            case 3 ->
-            {
-                return Person.Payment.NONE;
-            }
-            default ->
-            {
-                return Person.Payment.NONE;
-            }
-        }
-    }
-
-    public boolean canAfford(Person user, Person.Payment paymentType, double fare)
-    {
-        LeapCard leap = user.getLeapCard();
-        if(paymentType == Person.Payment.CARD)
-        {
-            return leap.enoughMoneyForTrip(fare);
-        }
-        else if(paymentType == Person.Payment.CASH)
-        {
-            return user.enoughCashForTrip(fare);
-        }
-        else
-        {
-            return false;
         }
     }
 
