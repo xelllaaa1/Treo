@@ -392,14 +392,14 @@ public class Menu
     {
         boolean inUse = true;
         Utility.clearConsole();
-        printHeader("WELCOME TO DUBLIN, " + user.getName().toUpperCase() + "!");
+        printHeader("WELCOME TO GREATER DUBLIN AREA, " + user.getName().toUpperCase() + "!");
         System.out.println("  Your Leap card has been successfully activated.");
         pressEnterToContinue();
 
         while(inUse)
         {
             Utility.clearConsole();
-            printHeader("TFI SIMULATOR - MAIN MENU");
+            printHeader("TREO - MAIN MENU");
             printCardInfo(user);
             printOption(1, "Account management");
             printOption(2, "Trip");
@@ -425,6 +425,6 @@ public class Menu
             }
         }
 
-        printHeader("THANK YOU FOR USING TFI SIMULATOR!");
+        printHeader("THANK YOU FOR USING TREO!");
     }
 }

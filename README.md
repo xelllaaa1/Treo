@@ -1,7 +1,7 @@
-# TFI Simulator
+# Treo : a Greater Dublin Area trip planner
 
 A simple navigator program for everyday use and navigation across glorious Greater Dublin Area!
-See the [release history](https://github.com/xelllaaa1/TFI_Sim/releases) for what changed in each version.
+See the [release history](https://github.com/xelllaaa1/Treo/releases) for what changed in each version.
 
 ## How to run
 1. Ensure you have Java 17+ installed.
