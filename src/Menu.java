@@ -88,9 +88,6 @@ public class Menu
         name = askUntilValid("Enter your name: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Name must be 2-20 characters: letters, spaces, hyphens or apostrophes only");  
         surname = askUntilValid("Enter your surname: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Surname must be 2-20 characters: letters, spaces, hyphens or apostrophes only");
         age = Integer.parseInt(askUntilValid("Enter your age: ", validAge, "[Error] Age must be a number between 5 and 99"));
-
-        printHeader("WELCOME TO DUBLIN, " + name.toUpperCase() + "!");
-        System.out.println("  Your Leap card has been successfully activated.");
         return new Person(name, surname, age);
     }
 
@@ -132,10 +129,7 @@ public class Menu
     {
         switch(validity)
         {
-            case VALID ->
-            {
-                System.out.println("\nTrip details confirmed. Off we go!");
-            }
+            case VALID -> {/*vscode keeps complaining, so it stayed...*/}
 
             case BAD_ROUTE ->
             {
@@ -397,9 +391,9 @@ public class Menu
     public void mainMenu(Person user)
     {
         boolean inUse = true;
-
-        // Greet the user and print their details.
-        System.out.println("\nYou are standing alone on a feels-like almost desolate Dublin Bus stop on the edge of the city...");
+        Utility.clearConsole();
+        printHeader("WELCOME TO DUBLIN, " + user.getName().toUpperCase() + "!");
+        System.out.println("  Your Leap card has been successfully activated.");
         pressEnterToContinue();
 
         while(inUse)
