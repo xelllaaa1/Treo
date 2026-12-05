@@ -1,6 +1,5 @@
 import java.util.NoSuchElementException;
 import java.util.function.Predicate;
-import java.time.format.DateTimeFormatter;
 
 public class Menu
 {
@@ -10,9 +9,6 @@ public class Menu
     private static Predicate<String> validAge = s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) <= 99) && (Integer.parseInt(s) >= 5);
     private static Predicate<String> validRoute = s -> s.matches("[A-Za-z0-9]+") && (s.length() <= 3);
     private static Predicate<String> validStop = s -> s.matches("[A-Za-z0-9 '.-]+") && (s.length() >= 3) && (s.length() <= 30);
-    private static Predicate<String> validTopUp = s -> s.matches("\\d+(\\.[\\d]{1,2})?") && Double.parseDouble(s) >= 5 && Double.parseDouble(s) <= 100;
-
-    private static final DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     // The word the player types to back out of entering trip details.
     private static final String CANCEL_WORD = "cancel";
@@ -38,14 +34,13 @@ public class Menu
         System.out.printf("  %d. %s\n", number, text);
     }
 
-    // Prints the card holder, card number, card type, balance e.g. above the main menu options.
+    // Prints the card holder, card number, card type
     private void printCardInfo(Person user)
     {
         LeapCard leap = user.getLeapCard();
 
         System.out.printf("  %-10s %s %s\n", "Holder:", user.getName(), user.getSurname());
         System.out.printf("  %-10s #%s (%s)\n", "Card:", leap.getCardNumber(), leap.getType());
-        System.out.printf("  %-10s EUR %.2f\n", "Balance:", leap.getBalance());
         System.out.println("-".repeat(WIDTH));
     }
 
@@ -75,7 +70,6 @@ public class Menu
         System.out.printf("  %-10s %.2f km\n", "Distance:", (double) leap.getTripDistance() / 1000);
         System.out.printf("  %-10s ~ %s\n", "Time:", formatMinutes(minutes));
         System.out.printf("  %-10s EUR %.2f\n", "Fare:", leap.getTripFare());
-        System.out.printf("  %-10s EUR %.2f\n", "Balance:", leap.getBalance());
         System.out.println(line);
     }
 
@@ -200,24 +194,6 @@ public class Menu
         askUntilValid("\nPress Enter to continue...", s -> true, "");
     }
 
-    public void topUp(LeapCard leap)
-    {
-        double amount = Double.parseDouble(askUntilValid("Enter amount: ", validTopUp, "[Error] Amount must be at least 5 and at most 100 with up to 2 decimals"));
-        leap.addBalance(amount);
-        System.out.printf("\nTop-up successful: EUR %.2f\n", amount);
-        System.out.printf("New balance:       EUR %.2f\n", leap.getBalance());
-    }
-
-    public void printHistory(LeapCard leap)
-    {
-        printHeader("Card History");
-        for(int i = leap.getHistory().size() - 1; i >= 0; i--)
-        {
-            HistoryEntry historyEntry = leap.getHistory().get(i);
-            System.out.printf("  %s | %s\n", historyEntry.getTimeStamp().format(dateFormat), historyEntry.getDescription());
-        }
-    }
-
     public void changePersonalDetails(Person user)
     {
         boolean inUse = true;
@@ -240,14 +216,12 @@ public class Menu
                     stringInput = askUntilValid("Enter your new name: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Name must be 2-20 characters: letters, spaces, hyphens or apostrophes only");  
                     user.setName(stringInput);
                     System.out.printf("\nName changed to %s.\n", stringInput);
-                    user.getLeapCard().addHistory("Name changed to " + stringInput);
                 }
                 case 2 ->
                 {
                     stringInput = askUntilValid("Enter your new surname: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Surname must be 2-20 characters: letters, spaces, hyphens or apostrophes only");
                     user.setSurname(stringInput);
                     System.out.printf("\nSurname changed to %s.\n", stringInput);
-                    user.getLeapCard().addHistory("Surname changed to " + stringInput);
                 }
                 case 3 ->
                 {
@@ -293,7 +267,6 @@ public class Menu
                     }
 
                     System.out.printf("\nAge changed to %d.\n", newAge);
-                    user.getLeapCard().addHistory("Age changed to " + newAge);
                 }
                 case 4 ->
                 {
@@ -312,39 +285,26 @@ public class Menu
         {
             Utility.clearConsole();
             printHeader("Account Management");
-            printOption(1, "Top-up balance");
-            printOption(2, "Print card history");
-            printOption(3, "Print personal details");
-            printOption(4, "Change personal details");
-            printOption(5, "Back to main menu");
+            printOption(1, "Print personal details");
+            printOption(2, "Change personal details");
+            printOption(3, "Back to main menu");
 
-            int choice = Integer.parseInt(askUntilValid("Enter choice: ", s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) >= 1) && (Integer.parseInt(s) <= 5), "[Error] Choice must be \"1\", \"2\", \"3\", \"4\" or \"5\"!"));
+            int choice = Integer.parseInt(askUntilValid("Enter choice: ", s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) >= 1) && (Integer.parseInt(s) <= 3), "[Error] Choice must be \"1\", \"2\" or \"3\"!"));
 
             switch(choice)
             {
                 case 1 ->
-                {
-                    topUp(user.getLeapCard());
-                    pressEnterToContinue();
-                }
-                case 2 ->
-                {
-                    Utility.clearConsole();
-                    printHistory(user.getLeapCard());
-                    pressEnterToContinue();
-                }
-                case 3 ->
                 {
                     Utility.clearConsole();
                     printHeader("Personal Details");
                     user.printPersonDetails();
                     pressEnterToContinue();
                 }
-                case 4 ->
+                case 2 ->
                 {
                     changePersonalDetails(user);
                 }
-                case 5 ->
+                case 3 ->
                 {
                     return;
                 }

@@ -1,32 +1,22 @@
 import java.util.*;
-import java.lang.Math;
 import java.time.LocalTime;
 
 public class LeapCard
 {
     private String cardNumber;
-    private double balance = 10;
     private String type = "Adult";
     private int current_time;
-    private Person owner;
 
     private String start, destination, route;
     private double trip_fare;
     private int trip_distance;
     enum Validation {BAD_START, BAD_DESTINATION, BAD_ROUTE, ZERO_STOPS,  VALID}
     
-    private ArrayList<HistoryEntry> history = new ArrayList<HistoryEntry>();
-
     public LeapCard(Person owner)
     {
         cardNumber = String.format("%08d", Utility.random.nextInt(100000000));
-        history.add(new HistoryEntry("Card #" + cardNumber + " activated"));
-        
-        this.owner = owner;
-        
         if(owner.getAge() < 16) type = "Child";
         else if(owner.getAge() <= 25) type = "Young Adult / Student";
-
         current_time = LocalTime.now().getHour();
     }
 
@@ -35,25 +25,10 @@ public class LeapCard
     {
         return cardNumber;
     }
-
-    public double getBalance()
-    {
-        return balance;
-    }
     
     public String getType()
     {
         return type;
-    }
-
-    public List<HistoryEntry> getHistory()
-    {
-        return Collections.unmodifiableList(history);
-    }
-
-    public void addHistory(String description)
-    {
-        history.add(new HistoryEntry(description));
     }
 
     public String getStart()
@@ -104,41 +79,6 @@ public class LeapCard
     public void setTripDistance(int trip_distance)
     {
         this.trip_distance = trip_distance;
-    }
-
-    // Useful functions
-    public void printLeapCardDetails()
-    {
-        System.out.println("Name: " + owner.getName() + " " + owner.getSurname());
-        System.out.println("Balance: " + balance);
-        System.out.println("Card Type: " + type);
-        System.out.println("Card Number: " + cardNumber + "\n");
-    }
-
-    public void addBalance(double amount)
-    {
-        if(amount > 0)
-        {
-            balance = Utility.roundToTwoPlaces(balance + amount);
-            history.add(new HistoryEntry("Topped up EUR " + String.format("%.2f", amount)));
-        }
-        else
-        {
-            System.err.println("[Error] Amount has to be positive!");
-        }
-    }
-
-    public void spendBalance(double amount)
-    {
-        if(amount > 0)
-        {
-            balance = Utility.roundToTwoPlaces(balance - amount);
-            history.add(new HistoryEntry(String.format("Trip on route %s: %s -> %s (EUR %.2f)", route, start, destination, trip_fare)));
-        }
-        else
-        {
-            System.err.println("[Error] Amount has to be positive!");
-        }
     }
 
     public int calculateDistance(ArrayList<Stop> stops, String start, String destination)
@@ -292,10 +232,5 @@ public class LeapCard
         }
 
         return Validation.VALID;
-    }
-
-    public boolean enoughMoneyForTrip(double fare)
-    {
-        return Utility.roundToTwoPlaces(balance - fare) >= 0;
     }
 }
