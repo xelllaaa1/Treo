@@ -424,12 +424,6 @@ public class Menu
                 if(payment != Person.Payment.NONE)
                 {
                     int timeSpent = user.travel(bus, payment);
-
-                    if(bus.eventHappened())
-                    {
-                        System.out.println("\n[Random Event] " + bus.getEvent().description());
-                    }
-
                     printTripSummary(user, timeSpent);
                 }
                 else

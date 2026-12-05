@@ -1,7 +1,5 @@
 public class Bus
 {
-    private BusEvent event;
-
     enum State {FULL, NFULL, NIS};
     State state;
     int people_on_board;
@@ -14,21 +12,6 @@ public class Bus
     public State getState()
     {
         return state;
-    }
-
-    public BusEvent getEvent()
-    {
-        return event;
-    }
-
-    public void rollEvent(double cash)
-    {
-        event = EventPool.roll(cash);
-    }
-
-    public boolean eventHappened()
-    {
-        return event != null;
     }
 
     public static void printBusInfo(Bus bus)

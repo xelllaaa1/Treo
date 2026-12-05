@@ -95,14 +95,6 @@ public class Person
         }
 
         int minutes = leapCard.calculateTime(trip_distance);
-        
-        bus.rollEvent(cash);
-        BusEvent event = bus.getEvent();
-        if(bus.eventHappened())
-        {
-            minutes += event.extraMinutes();
-            changeCash(event.cashChange());
-        }
 
         return minutes;
     }
