@@ -14,4 +14,4 @@ See the [release history](https://github.com/xelllaaa1/Treo/releases) for what c
 - Add an interactive GUI.
 - Add navigation from point A to point B using algorithms.
 
-### Total Time Spent: 31.5 hours.
+### Total Time Spent: 32 hours.

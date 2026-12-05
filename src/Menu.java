@@ -67,7 +67,7 @@ public class Menu
         String line = "-".repeat(WIDTH);
 
         System.out.println("\n" + line);
-        System.out.println("  TRIP SUMMARY");
+        System.out.println("  Trip Summary");
         System.out.println(line);
         System.out.printf("  %-10s %s\n", "Route:", leap.getRoute());
         System.out.printf("  %-10s %s\n", "From:", leap.getStart());
@@ -210,7 +210,7 @@ public class Menu
 
     public void printHistory(LeapCard leap)
     {
-        printHeader("CARD HISTORY");
+        printHeader("Card History");
         for(int i = leap.getHistory().size() - 1; i >= 0; i--)
         {
             HistoryEntry historyEntry = leap.getHistory().get(i);
@@ -224,7 +224,7 @@ public class Menu
         while(inUse)
         {
             Utility.clearConsole();
-            printHeader("CHANGE PERSONAL DETAILS");
+            printHeader("Change Personal Details");
             printOption(1, "Name");
             printOption(2, "Surname");
             printOption(3, "Age");
@@ -311,7 +311,7 @@ public class Menu
         while(inUse)
         {
             Utility.clearConsole();
-            printHeader("ACCOUNT MANAGEMENT");
+            printHeader("Account Management");
             printOption(1, "Top-up balance");
             printOption(2, "Print card history");
             printOption(3, "Print personal details");
@@ -336,7 +336,7 @@ public class Menu
                 case 3 ->
                 {
                     Utility.clearConsole();
-                    printHeader("PERSONAL DETAILS");
+                    printHeader("Personal Details");
                     user.printPersonDetails();
                     pressEnterToContinue();
                 }
@@ -360,7 +360,7 @@ public class Menu
         while(inUse)
         {
             Utility.clearConsole();
-            printHeader("TRIP");
+            printHeader("Trip");
 
             if(!askTripDetails(user))
             {
@@ -392,14 +392,14 @@ public class Menu
     {
         boolean inUse = true;
         Utility.clearConsole();
-        printHeader("WELCOME TO GREATER DUBLIN AREA, " + user.getName().toUpperCase() + "!");
+        printHeader("Welcome To Greater Dublin Area, " + user.getName() + "!");
         System.out.println("  Your Leap card has been successfully activated.");
         pressEnterToContinue();
 
         while(inUse)
         {
             Utility.clearConsole();
-            printHeader("TREO - MAIN MENU");
+            printHeader("Treo - Main Menu");
             printCardInfo(user);
             printOption(1, "Account management");
             printOption(2, "Trip");
@@ -425,6 +425,6 @@ public class Menu
             }
         }
 
-        printHeader("THANK YOU FOR USING TREO!");
+        printHeader("Thank You For Using Treo!");
     }
 }
