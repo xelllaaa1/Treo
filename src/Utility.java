@@ -5,8 +5,46 @@ public class Utility
 {
     // Create objects for future use.
     static HashMap<String, ArrayList<Stop>> routes;
+    static HashMap<String, ArrayList<String>> stopIndex;
     static Scanner scanner = new Scanner(System.in);
     static Random random = new Random();
+
+    public static HashMap<String, ArrayList<String>> buildStopIndex(HashMap<String, ArrayList<Stop>> routes)
+    {
+        HashMap<String, ArrayList<String>> index = new HashMap<>();
+
+        for(Map.Entry<String, ArrayList<Stop>> entry : routes.entrySet())
+        {
+            String route = entry.getKey();
+            ArrayList<Stop> stops = entry.getValue();
+            for(Stop stop : stops)
+            {
+                String stopName = stop.getName().toLowerCase();
+                if(!index.containsKey(stopName))
+                {
+                    index.put(stopName, new ArrayList<String>());
+                }
+
+                if(!index.get(stopName).contains(route))
+                {
+                    index.get(stopName).add(route);
+                }
+            }
+        }
+
+        return index;
+    }
+
+    public static ArrayList<String> routesServing(String stopName)
+    {
+        stopName = stopName.strip().toLowerCase();
+        if(!stopIndex.containsKey(stopName))
+        {
+            return new ArrayList<String>();
+        }
+        
+        return stopIndex.get(stopName);
+    }
 
     public static HashMap<String, ArrayList<Stop>> loadRoutes(String path)
     {
