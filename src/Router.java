@@ -41,21 +41,47 @@ public class Router
         return stopIndex.get(stopName);
     }
 
-    public static ArrayList<String> directRoutes(String start, String destination)
+    public static String fastestDirectRoute(String start, String destination)
     {
         ArrayList<String> atStart = routesServing(start);
         ArrayList<String> atDestination = routesServing(destination);
-        ArrayList<String> result = new ArrayList<>();
+        ArrayList<String> directRouteList = new ArrayList<>();
 
         for(String routesDest : atDestination)
         {
             if(atStart.contains(routesDest))
             {
-                result.add(routesDest);
+                directRouteList.add(routesDest);
             }
         }
 
-        return result;
+        // Returns null when there is no direct route.
+        if(directRouteList.isEmpty())
+        {
+            return null;
+        }
+
+        int[] distances = new int[directRouteList.size()];
+        for(int i = 0; i < directRouteList.size(); i++)
+        {
+            ArrayList<Stop> stops = Utility.routes.get(directRouteList.get(i));
+            distances[i] = calculateDistance(stops, start, destination);
+        }
+        int shortestRouteIndex = findShortestDistanceIndexHelper(distances);
+        return directRouteList.get(shortestRouteIndex);
+    }
+
+    public static int findShortestDistanceIndexHelper(int[] distances)
+    {
+        int minIndex = 0;
+        for(int i = 0; i < distances.length; i++)
+        {
+            if(distances[i] < distances[minIndex])
+            {
+                minIndex = i;
+            }
+        }
+        return minIndex;
     }
 
     public static int calculateDistance(ArrayList<Stop> stops, String start, String destination)

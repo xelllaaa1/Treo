@@ -4,11 +4,13 @@ public class Main
     {
         Utility.routes = Utility.loadRoutes("resources/routes.txt");
         Router.stopIndex = Router.buildStopIndex(Utility.routes);
+        
         Menu mainMenu = new Menu();
         
         Person user = mainMenu.initialiseUser();
 
         mainMenu.mainMenu(user);
+
         Utility.scanner.close();
     }
 }
