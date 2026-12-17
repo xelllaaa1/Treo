@@ -81,42 +81,6 @@ public class LeapCard
         this.trip_distance = trip_distance;
     }
 
-    public int calculateDistance(ArrayList<Stop> stops, String start, String destination)
-    {
-        if(stops == null) 
-        {
-            System.err.print("[Error] Stops are null\n");
-            return -1;
-        }
-        else if(stops.isEmpty())
-        {
-            System.err.print("[Error] Route stop list is empty\n");
-            return -1;
-        }
-        
-        int distance = 0;
-        
-        int start_pos = Utility.getStopPosition(stops, start);
-        if(start_pos == -1)
-        {
-            System.err.printf("[Error] Stop %s not found\n", start);
-            return -1;
-        }
-
-        int destination_pos = Utility.getStopPosition(stops, destination);
-        if(destination_pos == -1)
-        {
-            System.err.printf("[Error] Stop %s not found\n", destination);
-            return -1;
-        }
-
-        for(int i = Math.min(start_pos, destination_pos); i < Math.max(start_pos, destination_pos); i++)
-        {
-            distance += stops.get(i).getDistanceToNext();
-        }
-        return distance;
-    }
-
     public double calculateFare(ArrayList<Stop> stops)
     {
         String type = getType();
@@ -124,7 +88,7 @@ public class LeapCard
         // Variables for fare calculation
         double fare, rate = 0.0;
 
-        int distance = calculateDistance(stops, start, destination);
+        int distance = Router.calculateDistance(stops, start, destination);
 
         // Handling different fare rates according to card type
         switch(type)
@@ -225,7 +189,7 @@ public class LeapCard
             return Validation.BAD_DESTINATION;
         }
 
-        int distance = calculateDistance(stops, start, destination);
+        int distance = Router.calculateDistance(stops, start, destination);
         if(distance == 0)
         {
             return Validation.ZERO_STOPS;

@@ -62,7 +62,7 @@ public class Person
         ArrayList<Stop> stops = Utility.routes.get(leapCard.getRoute());
 
         double trip_fare = leapCard.calculateFare(stops);
-        int trip_distance = leapCard.calculateDistance(stops, leapCard.getStart(), leapCard.getDestination());
+        int trip_distance = Router.calculateDistance(stops, leapCard.getStart(), leapCard.getDestination());
         leapCard.setTripFare(trip_fare);
         leapCard.setTripDistance(trip_distance);
 

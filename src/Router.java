@@ -1,0 +1,96 @@
+import java.util.*;
+
+public class Router
+{
+    static HashMap<String, ArrayList<String>> stopIndex;
+    
+    public static HashMap<String, ArrayList<String>> buildStopIndex(HashMap<String, ArrayList<Stop>> routes)
+    {
+        HashMap<String, ArrayList<String>> index = new HashMap<>();
+
+        for(Map.Entry<String, ArrayList<Stop>> entry : routes.entrySet())
+        {
+            String route = entry.getKey();
+            ArrayList<Stop> stops = entry.getValue();
+            for(Stop stop : stops)
+            {
+                String stopName = stop.getName().toLowerCase();
+                if(!index.containsKey(stopName))
+                {
+                    index.put(stopName, new ArrayList<String>());
+                }
+
+                if(!index.get(stopName).contains(route))
+                {
+                    index.get(stopName).add(route);
+                }
+            }
+        }
+
+        return index;
+    }
+
+    public static ArrayList<String> routesServing(String stopName)
+    {
+        stopName = stopName.strip().toLowerCase();
+        if(!stopIndex.containsKey(stopName))
+        {
+            return new ArrayList<String>();
+        }
+
+        return stopIndex.get(stopName);
+    }
+
+    public static ArrayList<String> directRoutes(String start, String destination)
+    {
+        ArrayList<String> atStart = routesServing(start);
+        ArrayList<String> atDestination = routesServing(destination);
+        ArrayList<String> result = new ArrayList<>();
+
+        for(String routesDest : atDestination)
+        {
+            if(atStart.contains(routesDest))
+            {
+                result.add(routesDest);
+            }
+        }
+
+        return result;
+    }
+
+    public static int calculateDistance(ArrayList<Stop> stops, String start, String destination)
+    {
+        if(stops == null) 
+        {
+            System.err.print("[Error] Stops are null\n");
+            return -1;
+        }
+        else if(stops.isEmpty())
+        {
+            System.err.print("[Error] Route stop list is empty\n");
+            return -1;
+        }
+        
+        int distance = 0;
+        
+        int start_pos = Utility.getStopPosition(stops, start);
+        if(start_pos == -1)
+        {
+            System.err.printf("[Error] Stop %s not found\n", start);
+            return -1;
+        }
+
+        int destination_pos = Utility.getStopPosition(stops, destination);
+        if(destination_pos == -1)
+        {
+            System.err.printf("[Error] Stop %s not found\n", destination);
+            return -1;
+        }
+
+        for(int i = Math.min(start_pos, destination_pos); i < Math.max(start_pos, destination_pos); i++)
+        {
+            distance += stops.get(i).getDistanceToNext();
+        }
+        return distance;
+    }    
+}
