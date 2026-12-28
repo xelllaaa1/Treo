@@ -10,7 +10,7 @@ public class LeapCard
     private String start, destination, route;
     private double trip_fare;
     private int trip_distance;
-    enum Validation {BAD_START, BAD_DESTINATION, BAD_ROUTE, ZERO_STOPS,  VALID}
+    enum Validation {BAD_START, BAD_DESTINATION, ZERO_STOPS, NULL_ROUTE, VALID}
     
     public LeapCard(Person owner)
     {
@@ -176,7 +176,7 @@ public class LeapCard
 
         if(stops == null)
         {
-            return Validation.BAD_ROUTE;
+            return Validation.NULL_ROUTE;
         }
 
         else if(Utility.getStopPosition(stops, start) == -1)

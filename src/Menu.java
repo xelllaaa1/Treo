@@ -7,7 +7,6 @@ public class Menu
     private static Predicate<String> lengthBounds = s -> s.length() >= 2 && s.length() <= 20;
     private static Predicate<String> validSymbols = s -> s.matches("[\\p{L}' -]+");
     private static Predicate<String> validAge = s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) <= 99) && (Integer.parseInt(s) >= 5);
-    private static Predicate<String> validRoute = s -> s.matches("[A-Za-z0-9]+") && (s.length() <= 3);
     private static Predicate<String> validStop = s -> s.matches("[A-Za-z0-9 '.-]+") && (s.length() >= 3) && (s.length() <= 30);
 
     // The word the player types to back out of entering trip details.
@@ -90,15 +89,9 @@ public class Menu
     public boolean askTripDetails(Person user)
     {
         LeapCard leap = user.getLeapCard();
-        String route, start, destination;
+        String start, destination;
 
         System.out.printf("  (type \"%s\" at any question to go back)\n\n", CANCEL_WORD);
-
-        route = askUntilValid("Enter route: ", isCancel.or(validRoute), "[Error] Route ID must be 1-3 characters: A-Z letters, digits 0-9");
-        if(isCancel.test(route))
-        {
-            return false;
-        }
 
         start = askUntilValid("Enter starting stop: ", validStop, "[Error] Stop name must be 3-30 characters: A-Z letters, digits 0-9, apostrophes, spaces, hyphens, full stops");
         if(isCancel.test(start))
@@ -112,7 +105,6 @@ public class Menu
             return false;
         }
 
-        leap.setRoute(route.toUpperCase());
         leap.setStart(start);
         leap.setDestination(destination);
 
@@ -124,11 +116,6 @@ public class Menu
         switch(validity)
         {
             case VALID -> {/*vscode keeps complaining, so it stayed...*/}
-
-            case BAD_ROUTE ->
-            {
-                System.err.println("\n[Error] Route you entered does not exist!\n");
-            }
 
             case BAD_START ->
             {
@@ -143,6 +130,11 @@ public class Menu
             case ZERO_STOPS ->
             {
                 System.err.println("\n[Error] You cannot travel zero stops!\n");
+            }
+
+            case NULL_ROUTE ->
+            {
+                System.err.println("\n[Error] Something is wrong with your route!\n");
             }
         }
     }
@@ -329,18 +321,27 @@ public class Menu
                 return;
             }
 
-            LeapCard.Validation validity = leap.validateTrip();
-
-            if(validity != LeapCard.Validation.VALID)
+            String route = Router.fastestDirectRoute(leap.getStart(), leap.getDestination());
+            if(Router.routesServing(leap.getStart()).isEmpty())
             {
-                invalidTripHandler(validity);
+                System.err.println("[Error] Unknown start stop!");
+            }
+            else if(Router.routesServing(leap.getDestination()).isEmpty())
+            {
+                System.err.println("[Error] Unknown destination stop!");
+            }
+            else if(route == null)
+            {
+                System.err.println(String.format("[Error] No direct route between %s and %s exists!", leap.getStart(), leap.getDestination()));
             }
             else
             {
+                leap.setRoute(Router.fastestDirectRoute(leap.getStart(), leap.getDestination()));
                 int timeSpent = user.travel();
                 printTripSummary(user, timeSpent);
-            }
 
+            }
+            
             if(!askYesNo("One more trip?"))
             {
                 inUse = false;
