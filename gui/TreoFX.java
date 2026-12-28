@@ -30,7 +30,7 @@ public class TreoFX extends Application
                 String route = Router.fastestDirectRoute(start, destination);
                 if(route == null || route.isEmpty())
                 {
-                    routeLabel.setText(String.format("No direct route found from %s to %s!", start, destination));
+                    routeLabel.setText(String.format("No direct route found from %s to %s.", start, destination));
                 }
                 else
                 {

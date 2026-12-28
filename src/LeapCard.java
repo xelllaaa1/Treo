@@ -10,7 +10,6 @@ public class LeapCard
     private String start, destination, route;
     private double trip_fare;
     private int trip_distance;
-    enum Validation {BAD_START, BAD_DESTINATION, ZERO_STOPS, NULL_ROUTE, VALID}
     
     public LeapCard(Person owner)
     {
@@ -168,33 +167,5 @@ public class LeapCard
 
         time_spent = (int) Math.round(((double) distance / 1000) * time_per_km);
         return time_spent;
-    }
-
-    public Validation validateTrip()
-    {
-        ArrayList<Stop> stops = Utility.routes.get(route);
-
-        if(stops == null)
-        {
-            return Validation.NULL_ROUTE;
-        }
-
-        else if(Utility.getStopPosition(stops, start) == -1)
-        {
-            return Validation.BAD_START;
-        }
-
-        else if(Utility.getStopPosition(stops, destination) == -1)
-        {
-            return Validation.BAD_DESTINATION;
-        }
-
-        int distance = Router.calculateDistance(stops, start, destination);
-        if(distance == 0)
-        {
-            return Validation.ZERO_STOPS;
-        }
-
-        return Validation.VALID;
     }
 }

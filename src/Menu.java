@@ -78,9 +78,9 @@ public class Menu
         int age;
 
         // Request data
-        name = askUntilValid("Enter your name: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Name must be 2-20 characters: letters, spaces, hyphens or apostrophes only");  
-        surname = askUntilValid("Enter your surname: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Surname must be 2-20 characters: letters, spaces, hyphens or apostrophes only");
-        age = Integer.parseInt(askUntilValid("Enter your age: ", validAge, "[Error] Age must be a number between 5 and 99"));
+        name = askUntilValid("Enter your name: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Name must be 2-20 characters: letters, spaces, hyphens or apostrophes only.");  
+        surname = askUntilValid("Enter your surname: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Surname must be 2-20 characters: letters, spaces, hyphens or apostrophes only.");
+        age = Integer.parseInt(askUntilValid("Enter your age: ", validAge, "[Error] Age must be a number between 5 and 99."));
         return new Person(name, surname, age);
     }
 
@@ -93,13 +93,13 @@ public class Menu
 
         System.out.printf("  (type \"%s\" at any question to go back)\n\n", CANCEL_WORD);
 
-        start = askUntilValid("Enter starting stop: ", validStop, "[Error] Stop name must be 3-30 characters: A-Z letters, digits 0-9, apostrophes, spaces, hyphens, full stops");
+        start = askUntilValid("Enter starting stop: ", validStop, "[Error] Stop name must be 3-30 characters: A-Z letters, digits 0-9, apostrophes, spaces, hyphens, full stops.");
         if(isCancel.test(start))
         {
             return false;
         }
 
-        destination = askUntilValid("Enter destination stop: ", validStop, "[Error] Stop name must be 3-30 characters: A-Z letters, digits 0-9, apostrophes, spaces, hyphens, full stops");
+        destination = askUntilValid("Enter destination stop: ", validStop, "[Error] Stop name must be 3-30 characters: A-Z letters, digits 0-9, apostrophes, spaces, hyphens, full stops.");
         if(isCancel.test(destination))
         {
             return false;
@@ -111,7 +111,7 @@ public class Menu
         return true;
     }
 
-    public void invalidTripHandler(LeapCard.Validation validity)
+    public void invalidTripHandler(Router.Validation validity)
     {
         switch(validity)
         {
@@ -119,22 +119,22 @@ public class Menu
 
             case BAD_START ->
             {
-                System.err.println("\n[Error] Start stop you entered does not exist!\n");
+                System.err.print("\n[Error] Start stop you entered does not exist.\n");
             }
 
             case BAD_DESTINATION ->
             {
-                System.err.println("\n[Error] Destination stop you entered does not exist!\n");
+                System.err.print("\n[Error] Destination stop you entered does not exist.\n");
             }
 
             case ZERO_STOPS ->
             {
-                System.err.println("\n[Error] You cannot travel zero stops!\n");
+                System.err.print("\n[Error] You cannot travel zero stops.\n");
             }
 
-            case NULL_ROUTE ->
+            case NO_DIRECT_ROUTE ->
             {
-                System.err.println("\n[Error] Something is wrong with your route!\n");
+                System.err.print("\n[Error] No direct route found.\n");
             }
         }
     }
@@ -144,7 +144,7 @@ public class Menu
         System.out.printf("\n%s\n", prompt);
         printOption(1, "Yes");
         printOption(2, "No");
-        int choice = Integer.parseInt(askUntilValid("Enter your choice: ", s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) >= 1) && (Integer.parseInt(s) <= 2), "[Error] Choice must be 1 (\"Yes\") or 2 (\"No\")"));
+        int choice = Integer.parseInt(askUntilValid("Enter your choice: ", s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) >= 1) && (Integer.parseInt(s) <= 2), "[Error] Choice must be 1 (\"Yes\") or 2 (\"No\")."));
 
         return choice == 1;
     }
@@ -198,26 +198,26 @@ public class Menu
             printOption(3, "Age");
             printOption(4, "Back to account management");
 
-            int choice = Integer.parseInt(askUntilValid("Enter choice: ", s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) >= 1) && (Integer.parseInt(s) <= 4), "[Error] Choice must be \"1\", \"2\", \"3\" or \"4\"!"));
+            int choice = Integer.parseInt(askUntilValid("Enter choice: ", s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) >= 1) && (Integer.parseInt(s) <= 4), "[Error] Choice must be \"1\", \"2\", \"3\" or \"4\"."));
             String stringInput = "";
 
             switch(choice)
             {
                 case 1 ->
                 {
-                    stringInput = askUntilValid("Enter your new name: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Name must be 2-20 characters: letters, spaces, hyphens or apostrophes only");  
+                    stringInput = askUntilValid("Enter your new name: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Name must be 2-20 characters: letters, spaces, hyphens or apostrophes only.");  
                     user.setName(stringInput);
                     System.out.printf("\nName changed to %s.\n", stringInput);
                 }
                 case 2 ->
                 {
-                    stringInput = askUntilValid("Enter your new surname: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Surname must be 2-20 characters: letters, spaces, hyphens or apostrophes only");
+                    stringInput = askUntilValid("Enter your new surname: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Surname must be 2-20 characters: letters, spaces, hyphens or apostrophes only.");
                     user.setSurname(stringInput);
                     System.out.printf("\nSurname changed to %s.\n", stringInput);
                 }
                 case 3 ->
                 {
-                    int newAge = Integer.parseInt(askUntilValid("Enter your age: ", validAge, "[Error] Age must be a number between 5 and 99"));
+                    int newAge = Integer.parseInt(askUntilValid("Enter your age: ", validAge, "[Error] Age must be a number between 5 and 99."));
                     String cardType = user.getLeapCard().getType();
                     boolean validAgeMenu = false;
                     int tries = 2;
@@ -241,14 +241,14 @@ public class Menu
                         }
                         else if(tries > 0)
                         {
-                            System.err.println("\n[Error] Your new age must not change your card type!");
+                            System.err.println("\n[Error] Your new age must not change your card type.");
                             System.err.println("        For example, if you are 26 and want to change your age to 25,");
                             System.err.println("        you would need a new Leap card, as that changes your card type.");
                             System.out.println("\nTry to enter a new age that is within your card type's band.");
                             System.out.println("Tries left: " + tries + "\n");
                             tries -= 1;
 
-                            newAge = Integer.parseInt(askUntilValid("Enter your age: ", validAge, "[Error] Age must be a number between 5 and 99"));
+                            newAge = Integer.parseInt(askUntilValid("Enter your age: ", validAge, "[Error] Age must be a number between 5 and 99."));
                         }
                         else
                         {
@@ -281,7 +281,7 @@ public class Menu
             printOption(2, "Change personal details");
             printOption(3, "Back to main menu");
 
-            int choice = Integer.parseInt(askUntilValid("Enter choice: ", s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) >= 1) && (Integer.parseInt(s) <= 3), "[Error] Choice must be \"1\", \"2\" or \"3\"!"));
+            int choice = Integer.parseInt(askUntilValid("Enter choice: ", s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) >= 1) && (Integer.parseInt(s) <= 3), "[Error] Choice must be \"1\", \"2\" or \"3\"."));
 
             switch(choice)
             {
@@ -322,21 +322,11 @@ public class Menu
             }
 
             String route = Router.fastestDirectRoute(leap.getStart(), leap.getDestination());
-            if(Router.routesServing(leap.getStart()).isEmpty())
+            Router.Validation validity = Router.validate(leap.getStart(), leap.getDestination());
+            
+            if(validity != Router.Validation.VALID)
             {
-                System.err.println("[Error] Unknown start stop!");
-            }
-            else if(Router.routesServing(leap.getDestination()).isEmpty())
-            {
-                System.err.println("[Error] Unknown destination stop!");
-            }
-            else if(leap.getStart().equalsIgnoreCase(leap.getDestination()))
-            {
-                System.err.println("[Error] Start is the same as destination!");
-            }
-            else if(route == null)
-            {
-                System.err.println(String.format("[Error] No direct route between %s and %s exists!", leap.getStart(), leap.getDestination()));
+                invalidTripHandler(validity);
             }
             else
             {
@@ -369,7 +359,7 @@ public class Menu
             printOption(2, "Trip");
             printOption(3, "Exit");
 
-            int choice = Integer.parseInt(askUntilValid("Enter your choice: ", s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) >= 1) && (Integer.parseInt(s) <= 3), "[Error] Choice must be \"1\", \"2\" or \"3\"!"));
+            int choice = Integer.parseInt(askUntilValid("Enter your choice: ", s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) >= 1) && (Integer.parseInt(s) <= 3), "[Error] Choice must be \"1\", \"2\" or \"3\"."));
 
             switch(choice)
             {

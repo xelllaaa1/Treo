@@ -3,6 +3,35 @@ import java.util.*;
 public class Router
 {
     static HashMap<String, ArrayList<String>> stopIndex;
+
+    enum Validation {BAD_START, BAD_DESTINATION, ZERO_STOPS, NO_DIRECT_ROUTE, VALID}
+
+    public static Validation validate(String start, String destination)
+    {
+        start = start.strip().toLowerCase();
+        destination = destination.strip().toLowerCase();
+
+        if(!stopIndex.containsKey(start))
+        {
+            return Validation.BAD_START;
+        }
+        else if(!stopIndex.containsKey(destination))
+        {
+            return Validation.BAD_DESTINATION;
+        }
+        else if(start.equals(destination))
+        {
+            return Validation.ZERO_STOPS;
+        }
+        else if(fastestDirectRoute(start, destination) == null)
+        {
+            return Validation.NO_DIRECT_ROUTE;
+        }
+        else
+        {
+            return Validation.VALID;
+        }
+    }
     
     public static HashMap<String, ArrayList<String>> buildStopIndex(HashMap<String, ArrayList<Stop>> routes)
     {
@@ -88,12 +117,12 @@ public class Router
     {
         if(stops == null) 
         {
-            System.err.print("[Error] Stops are null\n");
+            System.err.print("[Error] Stops are null.\n");
             return -1;
         }
         else if(stops.isEmpty())
         {
-            System.err.print("[Error] Route stop list is empty\n");
+            System.err.print("[Error] Route stop list is empty.\n");
             return -1;
         }
         
@@ -102,14 +131,14 @@ public class Router
         int start_pos = Utility.getStopPosition(stops, start);
         if(start_pos == -1)
         {
-            System.err.printf("[Error] Stop %s not found\n", start);
+            System.err.printf("[Error] Stop %s not found.\n", start);
             return -1;
         }
 
         int destination_pos = Utility.getStopPosition(stops, destination);
         if(destination_pos == -1)
         {
-            System.err.printf("[Error] Stop %s not found\n", destination);
+            System.err.printf("[Error] Stop %s not found.\n", destination);
             return -1;
         }
 

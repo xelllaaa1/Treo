@@ -23,7 +23,7 @@ public class Utility
                 lineNumber += 1;
                 if(fileLine.isBlank())
                 {
-                    System.err.printf("[Warning][line %d] Empty line\n", lineNumber);
+                    System.err.printf("[Warning][line %d] Empty line.\n", lineNumber);
                     continue;
                 }
 
@@ -31,7 +31,7 @@ public class Utility
                 colon = fileLine.indexOf(':');
                 if(colon == -1)
                 {
-                    System.err.printf("[Error][line %d] no colon, this line will not be present in the program\n", lineNumber);
+                    System.err.printf("[Error][line %d] no colon, this line will not be present in the program.\n", lineNumber);
                     errors += 1;
                     continue;
                 }
@@ -54,13 +54,13 @@ public class Utility
                     }
                     catch(NumberFormatException e)
                     {
-                        System.err.printf("[Error][line %d] Invalid distance to next stop from \"%s\", route \"%s\" will not be present in the program\n", lineNumber, stop, routeNumber);
+                        System.err.printf("[Error][line %d] Invalid distance to next stop from \"%s\", route \"%s\" will not be present in the program.\n", lineNumber, stop, routeNumber);
                         lineIsBroken = true;
                         errors += 1;
                     }
                     catch(StringIndexOutOfBoundsException e)
                     {
-                        System.err.printf("[Error][line %d] Something went wrong when parsing stop \"%s\" for route \"%s\"\n", lineNumber, stop, routeNumber);
+                        System.err.printf("[Error][line %d] Something went wrong when parsing stop \"%s\" for route \"%s\".\n", lineNumber, stop, routeNumber);
                         lineIsBroken = true;
                         errors += 1;
                     }
@@ -70,12 +70,12 @@ public class Utility
                 {
                     if(finalArrayList.isEmpty())
                     {
-                        System.err.printf("[Error][line %d] Route \"%s\" is empty and will not be present in the program\n", lineNumber, routeNumber);
+                        System.err.printf("[Error][line %d] Route \"%s\" is empty and will not be present in the program.\n", lineNumber, routeNumber);
                         errors += 1;
                     }
                     else if(hashedRoutes.containsKey(routeNumber))
                     {
-                        System.err.printf("[Error][line %d] Route \"%s\" is defined more than once\n", lineNumber, routeNumber);
+                        System.err.printf("[Error][line %d] Route \"%s\" is defined more than once.\n", lineNumber, routeNumber);
                         errors += 1;
                     }
                     else
