@@ -330,18 +330,21 @@ public class Menu
             {
                 System.err.println("[Error] Unknown destination stop!");
             }
+            else if(leap.getStart().equalsIgnoreCase(leap.getDestination()))
+            {
+                System.err.println("[Error] Start is the same as destination!");
+            }
             else if(route == null)
             {
                 System.err.println(String.format("[Error] No direct route between %s and %s exists!", leap.getStart(), leap.getDestination()));
             }
             else
             {
-                leap.setRoute(Router.fastestDirectRoute(leap.getStart(), leap.getDestination()));
+                leap.setRoute(route);
                 int timeSpent = user.travel();
                 printTripSummary(user, timeSpent);
-
             }
-            
+
             if(!askYesNo("One more trip?"))
             {
                 inUse = false;
