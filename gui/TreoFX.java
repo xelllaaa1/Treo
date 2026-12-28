@@ -24,18 +24,11 @@ public class TreoFX extends Application
         Button findRouteButton = new Button("Find route");
         findRouteButton.setOnAction(e -> 
             {
-                String start = startTextField.getText();
-                String destination = destinationTextField.getText();
+                String start = startTextField.getText().strip();
+                String destination = destinationTextField.getText().strip();         
 
-                String route = Router.fastestDirectRoute(start, destination);
-                if(route == null || route.isEmpty())
-                {
-                    routeLabel.setText(String.format("No direct route found from %s to %s.", start, destination));
-                }
-                else
-                {
-                    routeLabel.setText("Take route " + route);
-                }
+                Router.Validation validity = Router.validateTrip(start, destination);
+                routeLabel.setText(Router.tripMessage(validity, start, destination));
             }
         );
 

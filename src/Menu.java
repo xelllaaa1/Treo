@@ -111,34 +111,6 @@ public class Menu
         return true;
     }
 
-    public void invalidTripHandler(Router.Validation validity)
-    {
-        switch(validity)
-        {
-            case VALID -> {/*vscode keeps complaining, so it stayed...*/}
-
-            case BAD_START ->
-            {
-                System.err.print("\n[Error] Start stop you entered does not exist.\n");
-            }
-
-            case BAD_DESTINATION ->
-            {
-                System.err.print("\n[Error] Destination stop you entered does not exist.\n");
-            }
-
-            case ZERO_STOPS ->
-            {
-                System.err.print("\n[Error] You cannot travel zero stops.\n");
-            }
-
-            case NO_DIRECT_ROUTE ->
-            {
-                System.err.print("\n[Error] No direct route found.\n");
-            }
-        }
-    }
-
     public boolean askYesNo(String prompt)
     {
         System.out.printf("\n%s\n", prompt);
@@ -322,11 +294,11 @@ public class Menu
             }
 
             String route = Router.fastestDirectRoute(leap.getStart(), leap.getDestination());
-            Router.Validation validity = Router.validate(leap.getStart(), leap.getDestination());
+            Router.Validation validity = Router.validateTrip(leap.getStart(), leap.getDestination());
             
             if(validity != Router.Validation.VALID)
             {
-                invalidTripHandler(validity);
+                System.err.print("\n[Error] " + Router.tripMessage(validity, leap.getStart(), leap.getDestination()) + "\n");
             }
             else
             {

@@ -6,7 +6,7 @@ public class Router
 
     enum Validation {BAD_START, BAD_DESTINATION, ZERO_STOPS, NO_DIRECT_ROUTE, VALID}
 
-    public static Validation validate(String start, String destination)
+    public static Validation validateTrip(String start, String destination)
     {
         start = start.strip().toLowerCase();
         destination = destination.strip().toLowerCase();
@@ -147,5 +147,17 @@ public class Router
             distance += stops.get(i).getDistanceToNext();
         }
         return distance;
-    }    
+    }
+    
+    public static String tripMessage(Validation validity, String start, String destination)
+    {
+        return switch(validity)
+        {
+            case BAD_START -> "Start stop you entered does not exist.";
+            case BAD_DESTINATION -> "Destination stop you entered does not exist.";
+            case ZERO_STOPS -> "You cannot travel zero stops.";
+            case NO_DIRECT_ROUTE -> String.format("No direct route found between %s and %s.", start, destination);
+            case VALID -> String.format("Take route %s.", fastestDirectRoute(start, destination));
+        };
+    }
 }
