@@ -3,10 +3,6 @@ import java.util.function.Predicate;
 
 public class Menu
 {
-    public static Predicate<String> notBlank = s -> !s.isBlank();
-    public static Predicate<String> lengthBounds = s -> s.length() >= 2 && s.length() <= 20;
-    public static Predicate<String> validSymbols = s -> s.matches("[\\p{L}' -]+");
-    public static Predicate<String> validAge = s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) <= 99) && (Integer.parseInt(s) >= 5);
     public static Predicate<String> validStop = s -> s.matches("[A-Za-z0-9 '.-]+") && (s.length() >= 3) && (s.length() <= 30);
 
     // The word the player types to back out of entering trip details.
@@ -78,9 +74,9 @@ public class Menu
         int age;
 
         // Request data
-        name = askUntilValid("Enter your name: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Name must be 2-20 characters: letters, spaces, hyphens or apostrophes only.");  
-        surname = askUntilValid("Enter your surname: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Surname must be 2-20 characters: letters, spaces, hyphens or apostrophes only.");
-        age = Integer.parseInt(askUntilValid("Enter your age: ", validAge, "[Error] Age must be a number between 5 and 99."));
+        name = askUntilValid("Enter your name: ", Validator.notBlank.and(Validator.lengthBounds).and(Validator.validSymbols), "[Error] Name must be 2-20 characters: letters, spaces, hyphens or apostrophes only.");  
+        surname = askUntilValid("Enter your surname: ", Validator.notBlank.and(Validator.lengthBounds).and(Validator.validSymbols), "[Error] Surname must be 2-20 characters: letters, spaces, hyphens or apostrophes only.");
+        age = Integer.parseInt(askUntilValid("Enter your age: ", Validator.validAge, "[Error] Age must be a number between 5 and 99."));
         return new Person(name, surname, age);
     }
 
@@ -177,19 +173,19 @@ public class Menu
             {
                 case 1 ->
                 {
-                    stringInput = askUntilValid("Enter your new name: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Name must be 2-20 characters: letters, spaces, hyphens or apostrophes only.");  
+                    stringInput = askUntilValid("Enter your new name: ", Validator.notBlank.and(Validator.lengthBounds).and(Validator.validSymbols), "[Error] Name must be 2-20 characters: letters, spaces, hyphens or apostrophes only.");  
                     user.setName(stringInput);
                     System.out.printf("\nName changed to %s.\n", stringInput);
                 }
                 case 2 ->
                 {
-                    stringInput = askUntilValid("Enter your new surname: ", notBlank.and(lengthBounds).and(validSymbols), "[Error] Surname must be 2-20 characters: letters, spaces, hyphens or apostrophes only.");
+                    stringInput = askUntilValid("Enter your new surname: ", Validator.notBlank.and(Validator.lengthBounds).and(Validator.validSymbols), "[Error] Surname must be 2-20 characters: letters, spaces, hyphens or apostrophes only.");
                     user.setSurname(stringInput);
                     System.out.printf("\nSurname changed to %s.\n", stringInput);
                 }
                 case 3 ->
                 {
-                    int newAge = Integer.parseInt(askUntilValid("Enter your age: ", validAge, "[Error] Age must be a number between 5 and 99."));
+                    int newAge = Integer.parseInt(askUntilValid("Enter your age: ", Validator.validAge, "[Error] Age must be a number between 5 and 99."));
                     String cardType = user.getLeapCard().getType();
                     boolean validAgeMenu = false;
                     int tries = 2;
@@ -220,7 +216,7 @@ public class Menu
                             System.out.println("Tries left: " + tries + "\n");
                             tries -= 1;
 
-                            newAge = Integer.parseInt(askUntilValid("Enter your age: ", validAge, "[Error] Age must be a number between 5 and 99."));
+                            newAge = Integer.parseInt(askUntilValid("Enter your age: ", Validator.validAge, "[Error] Age must be a number between 5 and 99."));
                         }
                         else
                         {
