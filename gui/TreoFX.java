@@ -64,13 +64,34 @@ public class TreoFX extends Application
                 else
                 {
                     user = new Person(firstname, surname, Integer.parseInt(age));
-                    scene.setRoot(buildTripScreen());
+                    scene.setRoot(buildMenuScreen());
                 }
             }
         );
 
         VBox box = new VBox(15, nudgeLabel, firstnameTextField, surnameTextField, ageTextField, continueButton, errorLabel);
         return box;
+    }
+
+    private VBox buildMenuScreen()
+    {
+        Label welcomeLabel = new Label(String.format("Hi, %s!", user.getName()));
+
+        Button myAccountButton = new Button("My account");
+        
+        Button planTripButton = new Button("Plan a trip");
+        planTripButton.setOnAction(e -> scene.setRoot(buildTripScreen()));
+
+        Button exitButton = new Button("Exit");
+        exitButton.setOnAction(e -> Platform.exit());
+        
+        HBox buttonBox = new HBox(10, myAccountButton, planTripButton, exitButton);
+        buttonBox.setAlignment(Pos.CENTER);
+        
+        VBox finalBox = new VBox(10, welcomeLabel, buttonBox);
+        finalBox.setAlignment(Pos.CENTER);
+        
+        return finalBox;
     }
 
     private VBox buildTripScreen()
