@@ -114,7 +114,10 @@ public class TreoFX extends Application
             }
         );
 
-        VBox box = new VBox(15, routeLabel, startTextField, destinationTextField, findRouteButton);
+        Button goBackButton = new Button("Back");
+        goBackButton.setOnAction(e -> scene.setRoot(buildMenuScreen()));
+
+        VBox box = new VBox(15, routeLabel, startTextField, destinationTextField, findRouteButton, goBackButton);
         box.setAlignment(Pos.CENTER);
         return box;
     }
