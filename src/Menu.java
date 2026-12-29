@@ -3,11 +3,11 @@ import java.util.function.Predicate;
 
 public class Menu
 {
-    private static Predicate<String> notBlank = s -> !s.isBlank();
-    private static Predicate<String> lengthBounds = s -> s.length() >= 2 && s.length() <= 20;
-    private static Predicate<String> validSymbols = s -> s.matches("[\\p{L}' -]+");
-    private static Predicate<String> validAge = s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) <= 99) && (Integer.parseInt(s) >= 5);
-    private static Predicate<String> validStop = s -> s.matches("[A-Za-z0-9 '.-]+") && (s.length() >= 3) && (s.length() <= 30);
+    public static Predicate<String> notBlank = s -> !s.isBlank();
+    public static Predicate<String> lengthBounds = s -> s.length() >= 2 && s.length() <= 20;
+    public static Predicate<String> validSymbols = s -> s.matches("[\\p{L}' -]+");
+    public static Predicate<String> validAge = s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) <= 99) && (Integer.parseInt(s) >= 5);
+    public static Predicate<String> validStop = s -> s.matches("[A-Za-z0-9 '.-]+") && (s.length() >= 3) && (s.length() <= 30);
 
     // The word the player types to back out of entering trip details.
     private static final String CANCEL_WORD = "cancel";
