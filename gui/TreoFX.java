@@ -29,6 +29,24 @@ public class TreoFX extends Application
         return pane;
     }
 
+    private void showAlert(String type, String title, String message)
+    {
+        Alert alert = null;
+        if(type.equals("Information"))
+        {
+            alert = new Alert(Alert.AlertType.INFORMATION);
+        }
+        else if(type.equals("Error"))
+        {
+            alert = new Alert(Alert.AlertType.ERROR);
+        }
+
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
     @Override
     public void start(Stage stage)
     {
@@ -48,7 +66,6 @@ public class TreoFX extends Application
     private BorderPane buildDetailsScreen()
     {
         Label nudgeLabel = new Label("Enter your personal details into textfields below and click \"Continue\".\nThis is how we tailor the app for you.");
-        Label errorLabel = new Label();
         
         TextField firstnameTextField = new TextField();
         firstnameTextField.setPromptText("Your firstname goes here...");
@@ -65,29 +82,30 @@ public class TreoFX extends Application
                 String firstname = firstnameTextField.getText().strip();
                 String surname = surnameTextField.getText().strip();
                 String age = ageTextField.getText().strip();
-                String errorText;
+                String alertText;
                 
-                if((errorText = Validator.validateName(firstname, "Name")) != null)
+                if((alertText = Validator.validateName(firstname, "Name")) != null)
                 {
-                    errorLabel.setText(errorText);
+                    showAlert("Error", "Error", alertText);
                 }
-                else if((errorText = Validator.validateName(surname, "Surname")) != null)
+                else if((alertText = Validator.validateName(surname, "Surname")) != null)
                 {
-                    errorLabel.setText(errorText);
+                    showAlert("Error", "Error", alertText);
                 }
-                else if((errorText = Validator.validateAge(age)) != null)
+                else if((alertText = Validator.validateAge(age)) != null)
                 {
-                    errorLabel.setText(errorText);
+                    showAlert("Error", "Error", alertText);
                 }
                 else
                 {
                     user = new Person(firstname, surname, Integer.parseInt(age));
+                    showAlert("Information", "Success", "Your details have been saved successfully.\nEnjoy using Treo!");
                     scene.setRoot(buildMenuScreen());
                 }
             }
         );
 
-        VBox finalBox = new VBox(15, nudgeLabel, firstnameTextField, surnameTextField, ageTextField, continueButton, errorLabel);
+        VBox finalBox = new VBox(15, nudgeLabel, firstnameTextField, surnameTextField, ageTextField, continueButton);
         finalBox.setAlignment(Pos.CENTER);
         return buildScreen("Personal Details", finalBox);
     }
@@ -135,18 +153,60 @@ public class TreoFX extends Application
         information.add(new Label(user.getLeapCard().getType()), 1, 4);
         information.setAlignment(Pos.CENTER);
 
+        Button changeDetailsButton = new Button("Change Details");
+        changeDetailsButton.setOnAction(e -> scene.setRoot(buildEditScreen()));
         Button goBackButton = new Button("Back");
         goBackButton.setOnAction(e -> scene.setRoot(buildMenuScreen()));
         
-        VBox finalBox = new VBox(30, information, goBackButton);
+        HBox buttonBox = new HBox(15, changeDetailsButton, goBackButton);
+        buttonBox.setAlignment(Pos.CENTER);
+        VBox finalBox = new VBox(30, information, buttonBox);
         finalBox.setAlignment(Pos.CENTER);
         return buildScreen("My Account", finalBox);
     }
 
-    /* private VBox buildEditScreen()
+    private BorderPane buildEditScreen()
     {
+        Label nudgeLabel = new Label("Enter your new personal details and click \"Save\".\nOtherwise, click \"Cancel\".");
+        TextField newFirstnameTextfield = new TextField(user.getName());
+        TextField newSurnameTextfield = new TextField(user.getSurname());
 
-    } */
+        Button saveButton = new Button("Save");
+        saveButton.setOnAction(e -> 
+            {
+                String newFirstname = newFirstnameTextfield.getText().strip();
+                String newSurname = newSurnameTextfield.getText().strip();
+                String alertText;
+                
+                if((alertText = Validator.validateName(newFirstname, "Name")) != null)
+                {
+                    showAlert("Error", "Error", alertText);
+                }
+                else if((alertText = Validator.validateName(newSurname, "Surname")) != null)
+                {
+                    showAlert("Error", "Error", alertText);
+                }
+                else
+                {
+                    user.setName(newFirstname);
+                    user.setSurname(newSurname);
+                    showAlert("Information", "Success", "New details saved successfully.");
+                    scene.setRoot(buildAccountScreen());
+                }
+            }
+        );
+        Button cancelButton = new Button("Cancel");
+        cancelButton.setOnAction(e -> scene.setRoot(buildAccountScreen()));
+
+        VBox textFieldBox = new VBox(10, nudgeLabel, newFirstnameTextfield, newSurnameTextfield);
+
+        HBox buttonBox = new HBox(15, saveButton, cancelButton);
+        buttonBox.setAlignment(Pos.CENTER);
+        VBox finalBox = new VBox(15, textFieldBox, buttonBox);
+        finalBox.setAlignment(Pos.CENTER);
+
+        return buildScreen("Edit Personal Details", finalBox);
+    }
 
     private BorderPane buildTripScreen()
     {
