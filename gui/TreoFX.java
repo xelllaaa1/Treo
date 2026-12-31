@@ -29,18 +29,9 @@ public class TreoFX extends Application
         return pane;
     }
 
-    private void showAlert(String type, String title, String message)
+    private void showAlert(Alert.AlertType type, String title, String message)
     {
-        Alert alert = null;
-        if(type.equals("Information"))
-        {
-            alert = new Alert(Alert.AlertType.INFORMATION);
-        }
-        else if(type.equals("Error"))
-        {
-            alert = new Alert(Alert.AlertType.ERROR);
-        }
-
+        Alert alert = new Alert(type);
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);
@@ -86,16 +77,16 @@ public class TreoFX extends Application
                 
                 if((alertText = Validator.validateFullname(firstname, surname)) != null)
                 {
-                    showAlert("Error", "Error", alertText);
+                    showAlert(Alert.AlertType.ERROR, "Error", alertText);
                 }
                 else if((alertText = Validator.validateAge(age)) != null)
                 {
-                    showAlert("Error", "Error", alertText);
+                    showAlert(Alert.AlertType.ERROR, "Error", alertText);
                 }
                 else
                 {
                     user = new Person(firstname, surname, Integer.parseInt(age));
-                    showAlert("Information", "Success", "Your details have been saved successfully.\nEnjoy using Treo!");
+                    showAlert(Alert.AlertType.INFORMATION, "Success", "Your details have been saved successfully.\nEnjoy using Treo!");
                     scene.setRoot(buildMenuScreen());
                 }
             }
@@ -176,13 +167,13 @@ public class TreoFX extends Application
                 
                 if((alertText = Validator.validateFullname(newFirstname, newSurname)) != null)
                 {
-                    showAlert("Error", "Error", alertText);
+                    showAlert(Alert.AlertType.ERROR, "Error", alertText);
                 }
                 else
                 {
                     user.setName(newFirstname);
                     user.setSurname(newSurname);
-                    showAlert("Information", "Success", "New details saved successfully.");
+                    showAlert(Alert.AlertType.INFORMATION, "Success", "New details saved successfully.");
                     scene.setRoot(buildAccountScreen());
                 }
             }
