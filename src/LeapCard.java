@@ -4,7 +4,7 @@ import java.time.LocalTime;
 public class LeapCard
 {
     private String cardNumber;
-    private String type = "Adult";
+    private String type;
     private int current_time;
 
     private String start, destination, route;
@@ -14,8 +14,7 @@ public class LeapCard
     public LeapCard(Person owner)
     {
         cardNumber = String.format("%08d", Utility.random.nextInt(100000000));
-        if(owner.getAge() < 16) type = "Child";
-        else if(owner.getAge() <= 25) type = "Young Adult / Student";
+        type = typeForAge(owner.getAge());
         current_time = LocalTime.now().getHour();
     }
 
@@ -78,6 +77,22 @@ public class LeapCard
     public void setTripDistance(int trip_distance)
     {
         this.trip_distance = trip_distance;
+    }
+
+    public static String typeForAge(int age)
+    {
+        if(age < 16)
+        {
+            return "Child";
+        }
+        else if(age <= 25)
+        {
+            return "Young Adult / Student";
+        }
+        else
+        {
+            return "Adult";
+        }
     }
 
     public double calculateFare(ArrayList<Stop> stops)
