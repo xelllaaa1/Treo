@@ -7,7 +7,19 @@ public class Validator
     public static Predicate<String> validSymbols = s -> s.matches("[\\p{L}' -]+");
     public static Predicate<String> validAge = s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) <= 99) && (Integer.parseInt(s) >= 5);
 
-    public static String validateName(String toValidate, String mode)
+    public static String validateFullname(String firstname, String surname)
+    {
+        String error = validateName(firstname, "Name");
+
+        if(error != null)
+        {
+            return error;
+        }
+
+        return validateName(surname, "Surname");
+    }
+
+    private static String validateName(String toValidate, String mode)
     {
         if(!notBlank.test(toValidate))
         {

@@ -84,11 +84,7 @@ public class TreoFX extends Application
                 String age = ageTextField.getText().strip();
                 String alertText;
                 
-                if((alertText = Validator.validateName(firstname, "Name")) != null)
-                {
-                    showAlert("Error", "Error", alertText);
-                }
-                else if((alertText = Validator.validateName(surname, "Surname")) != null)
+                if((alertText = Validator.validateFullname(firstname, surname)) != null)
                 {
                     showAlert("Error", "Error", alertText);
                 }
@@ -178,11 +174,7 @@ public class TreoFX extends Application
                 String newSurname = newSurnameTextfield.getText().strip();
                 String alertText;
                 
-                if((alertText = Validator.validateName(newFirstname, "Name")) != null)
-                {
-                    showAlert("Error", "Error", alertText);
-                }
-                else if((alertText = Validator.validateName(newSurname, "Surname")) != null)
+                if((alertText = Validator.validateFullname(newFirstname, newSurname)) != null)
                 {
                     showAlert("Error", "Error", alertText);
                 }
