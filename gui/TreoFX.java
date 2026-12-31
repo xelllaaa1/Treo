@@ -161,6 +161,7 @@ public class TreoFX extends Application
 
         GridPane newInformation = new GridPane();
         newInformation.setHgap(10);
+        newInformation.setVgap(10);
         newInformation.add(new Label("Name: "), 0, 0);
         newInformation.add(newFirstnameTextfield, 1, 0);
 
@@ -203,12 +204,10 @@ public class TreoFX extends Application
         );
         Button cancelButton = new Button("Cancel");
         cancelButton.setOnAction(e -> scene.setRoot(buildAccountScreen()));
-
-        VBox textFieldsBox = new VBox(10, newInformation);
-
+        
         HBox buttonBox = new HBox(15, saveButton, cancelButton);
         buttonBox.setAlignment(Pos.CENTER);
-        VBox finalBox = new VBox(15, nudgeLabel, textFieldsBox, buttonBox);
+        VBox finalBox = new VBox(15, nudgeLabel, newInformation, buttonBox);
         finalBox.setAlignment(Pos.CENTER);
 
         return buildScreen("Edit Personal Details", finalBox);
