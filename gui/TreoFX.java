@@ -157,22 +157,45 @@ public class TreoFX extends Application
         Label nudgeLabel = new Label("Enter your new personal details and click \"Save\".\nOtherwise, click \"Cancel\".");
         TextField newFirstnameTextfield = new TextField(user.getName());
         TextField newSurnameTextfield = new TextField(user.getSurname());
+        TextField newAgeTextfield = new TextField(String.valueOf(user.getAge()));
 
+        GridPane newInformation = new GridPane();
+        newInformation.setHgap(10);
+        newInformation.add(new Label("Name: "), 0, 0);
+        newInformation.add(newFirstnameTextfield, 1, 0);
+
+        newInformation.add(new Label("Surname: "), 0, 1);
+        newInformation.add(newSurnameTextfield, 1,1);
+
+        newInformation.add(new Label("Age: "), 0, 2);
+        newInformation.add(newAgeTextfield, 1, 2);
+        newInformation.setAlignment(Pos.CENTER);
+        
         Button saveButton = new Button("Save");
         saveButton.setOnAction(e -> 
             {
                 String newFirstname = newFirstnameTextfield.getText().strip();
                 String newSurname = newSurnameTextfield.getText().strip();
+                String newAge = newAgeTextfield.getText().strip();
                 String alertText;
                 
                 if((alertText = Validator.validateFullname(newFirstname, newSurname)) != null)
                 {
                     showAlert(Alert.AlertType.ERROR, "Error", alertText);
                 }
+                else if((alertText = Validator.validateAge(newAge)) != null)
+                {
+                    showAlert(Alert.AlertType.ERROR, "Error", alertText);
+                }
+                else if(!LeapCard.typeForAge(Integer.parseInt(newAge)).equals(user.getLeapCard().getType()))
+                {
+                    showAlert(Alert.AlertType.ERROR, "Error", "This age needs a different type of card, so it cannot be changed.");
+                }
                 else
                 {
                     user.setName(newFirstname);
                     user.setSurname(newSurname);
+                    user.setAge(Integer.parseInt(newAge));
                     showAlert(Alert.AlertType.INFORMATION, "Success", "New details saved successfully.");
                     scene.setRoot(buildAccountScreen());
                 }
@@ -181,11 +204,11 @@ public class TreoFX extends Application
         Button cancelButton = new Button("Cancel");
         cancelButton.setOnAction(e -> scene.setRoot(buildAccountScreen()));
 
-        VBox textFieldBox = new VBox(10, nudgeLabel, newFirstnameTextfield, newSurnameTextfield);
+        VBox textFieldsBox = new VBox(10, newInformation);
 
         HBox buttonBox = new HBox(15, saveButton, cancelButton);
         buttonBox.setAlignment(Pos.CENTER);
-        VBox finalBox = new VBox(15, textFieldBox, buttonBox);
+        VBox finalBox = new VBox(15, nudgeLabel, textFieldsBox, buttonBox);
         finalBox.setAlignment(Pos.CENTER);
 
         return buildScreen("Edit Personal Details", finalBox);
