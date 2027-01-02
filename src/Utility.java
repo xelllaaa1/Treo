@@ -5,7 +5,6 @@ public class Utility
 {
     // Create objects for future use.
     static HashMap<String, ArrayList<Stop>> routes;
-    static Scanner scanner = new Scanner(System.in);
     static Random random = new Random();
 
     public static HashMap<String, ArrayList<Stop>> loadRoutes(String path)
@@ -130,12 +129,6 @@ public class Utility
         n /= 100;
 
         return n;
-    }
-
-    public static void clearConsole()
-    {
-        System.out.print("\033[H\033[2J");
-        System.out.flush();
     }
 
     // Turns minutes into a friendlier text: 45 -> "45 min", 133 -> "2 h 13 min".

@@ -2,10 +2,10 @@ import java.util.function.Predicate;
 
 public class Validator
 {
-    public static Predicate<String> notBlank = s -> !s.isBlank();
-    public static Predicate<String> lengthBounds = s -> s.length() >= 2 && s.length() <= 20;
-    public static Predicate<String> validSymbols = s -> s.matches("[\\p{L}' -]+");
-    public static Predicate<String> validAge = s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) <= 99) && (Integer.parseInt(s) >= 5);
+    private static Predicate<String> notBlank = s -> !s.isBlank();
+    private static Predicate<String> lengthBounds = s -> s.length() >= 2 && s.length() <= 20;
+    private static Predicate<String> validSymbols = s -> s.matches("[\\p{L}' -]+");
+    private static Predicate<String> validAge = s -> Utility.isWholeNumber(s) && (Integer.parseInt(s) <= 99) && (Integer.parseInt(s) >= 5);
 
     public static String validateFullname(String firstname, String surname)
     {

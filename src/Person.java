@@ -50,13 +50,6 @@ public class Person
         this.age = age;
     }
 
-    public void printPersonDetails()
-    {
-        System.out.printf("  %-10s %s\n", "Name:", name);
-        System.out.printf("  %-10s %s\n", "Surname:", surname);
-        System.out.printf("  %-10s %d\n", "Age:", age);
-    }
-
     public int travel()
     {
         ArrayList<Stop> stops = Utility.routes.get(leapCard.getRoute());

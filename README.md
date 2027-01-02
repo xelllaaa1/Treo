@@ -13,4 +13,4 @@ See the [release history](https://github.com/xelllaaa1/Treo/releases) for what c
 - More transportation types, not just Dublin Bus.
 - Add navigation from point A to point B using algorithms.
 
-### Total Time Spent: 42 hours.
+### Total Time Spent: 42.5 hours.
