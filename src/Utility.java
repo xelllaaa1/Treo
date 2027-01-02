@@ -137,4 +137,15 @@ public class Utility
         System.out.print("\033[H\033[2J");
         System.out.flush();
     }
+
+    // Turns minutes into a friendlier text: 45 -> "45 min", 133 -> "2 h 13 min".
+    public static String formatMinutes(int minutes)
+    {
+        if(minutes < 60)
+        {
+            return minutes + " min";
+        }
+
+        return (minutes / 60) + " h " + String.format("%02d", minutes % 60) + " min";
+    }
 }

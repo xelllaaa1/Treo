@@ -204,7 +204,7 @@ public class TreoFX extends Application
         );
         Button cancelButton = new Button("Cancel");
         cancelButton.setOnAction(e -> scene.setRoot(buildAccountScreen()));
-        
+
         HBox buttonBox = new HBox(15, saveButton, cancelButton);
         buttonBox.setAlignment(Pos.CENTER);
         VBox finalBox = new VBox(15, nudgeLabel, newInformation, buttonBox);
@@ -215,8 +215,6 @@ public class TreoFX extends Application
 
     private BorderPane buildTripScreen()
     {
-        Label routeLabel = new Label("...");
-        
         TextField startTextField = new TextField();
         startTextField.setPromptText("Start...");
         TextField destinationTextField = new TextField();
@@ -229,14 +227,28 @@ public class TreoFX extends Application
                 String destination = destinationTextField.getText().strip();         
 
                 Router.Validation validity = Router.validateTrip(start, destination);
-                routeLabel.setText(Router.tripMessage(validity, start, destination));
+                if(validity != Router.Validation.VALID)
+                {
+                    showAlert(Alert.AlertType.ERROR, "Error", Router.tripMessage(validity, start, destination));
+                }
+                else
+                {
+                    LeapCard leap = user.getLeapCard(); 
+                    leap.setRoute(Router.fastestDirectRoute(start, destination));
+                    leap.setStart(start);
+                    leap.setDestination(destination);
+                    
+                    int minutes = user.travel();
+                    showAlert(Alert.AlertType.INFORMATION, "Your directions", String.format("%s\nDistance: %.2f km\nTime: %s\nFare: EUR %.2f", Router.tripMessage(validity, start, destination), (double) leap.getTripDistance() / 1000,
+                    Utility.formatMinutes(minutes), leap.getTripFare()));
+                }
             }
         );
 
         Button goBackButton = new Button("Back");
         goBackButton.setOnAction(e -> scene.setRoot(buildMenuScreen()));
 
-        VBox finalBox = new VBox(15, routeLabel, startTextField, destinationTextField, findRouteButton, goBackButton);
+        VBox finalBox = new VBox(15, startTextField, destinationTextField, findRouteButton, goBackButton);
         finalBox.setAlignment(Pos.CENTER);
         return buildScreen("Plan A Trip", finalBox);
     }

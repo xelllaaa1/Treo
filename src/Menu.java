@@ -39,17 +39,6 @@ public class Menu
         System.out.println("-".repeat(WIDTH));
     }
 
-    // Turns minutes into a friendlier text: 45 -> "45 min", 133 -> "2 h 13 min".
-    private String formatMinutes(int minutes)
-    {
-        if(minutes < 60)
-        {
-            return minutes + " min";
-        }
-
-        return (minutes / 60) + " h " + String.format("%02d", minutes % 60) + " min";
-    }
-
     // Prints the summary of a finished trip as a small aligned receipt.
     private void printTripSummary(Person user, int minutes)
     {
@@ -63,7 +52,7 @@ public class Menu
         System.out.printf("  %-10s %s\n", "From:", leap.getStart());
         System.out.printf("  %-10s %s\n", "To:", leap.getDestination());
         System.out.printf("  %-10s %.2f km\n", "Distance:", (double) leap.getTripDistance() / 1000);
-        System.out.printf("  %-10s ~ %s\n", "Time:", formatMinutes(minutes));
+        System.out.printf("  %-10s ~ %s\n", "Time:", Utility.formatMinutes(minutes));
         System.out.printf("  %-10s EUR %.2f\n", "Fare:", leap.getTripFare());
         System.out.println(line);
     }
